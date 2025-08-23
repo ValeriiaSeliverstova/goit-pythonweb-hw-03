@@ -1,0 +1,9 @@
+# docker-compose.yml
+services:
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./storage:/app/storage   # persist data.json outside container
+    restart: unless-stopped
